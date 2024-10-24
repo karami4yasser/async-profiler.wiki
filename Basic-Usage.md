@@ -7,7 +7,7 @@ sysctl or as follows:
 # sysctl kernel.kptr_restrict=0
 ```
 
-To run the agent and pass commands to it, the helper script `profiler.sh`
+To run the agent and pass commands to it, the binary launcher `asprof`
 is provided. A typical workflow would be to launch your Java application,
 attach the agent and start profiling, exercise your performance scenario, and
 then stop profiling. The agent's output, including the profiling results, will
@@ -19,8 +19,8 @@ Example:
 $ jps
 9234 Jps
 8983 Computey
-$ ./profiler.sh start 8983
-$ ./profiler.sh stop 8983
+$ asprof start 8983
+$ asprof stop 8983
 ```
 
 The following may be used in lieu of the `pid` (8983):
@@ -32,7 +32,7 @@ Alternatively, you may specify `-d` (duration) argument to profile
 the application for a fixed period of time with a single command.
 
 ```
-$ ./profiler.sh -d 30 8983
+$ asprof -d 30 8983
 ```
 
 By default, the profiling frequency is 100Hz (every 10ms of CPU time).

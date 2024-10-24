@@ -20,7 +20,7 @@ More info:
 # Profiler Options
 
 The following is a complete list of the command-line options accepted by
-`profiler.sh` script.
+`asprof` binary launcher.
 
 * `start` - starts profiling in semi-automatic mode, i.e. profiler will run
   until `stop` command is explicitly called.
@@ -42,7 +42,7 @@ The following is a complete list of the command-line options accepted by
 * `-d N` - the profiling duration, in seconds. If no `start`, `resume`, `stop`
   or `status` option is given, the profiler will run for the specified period
   of time and then automatically stop.  
-  Example: `./profiler.sh -d 30 8983`
+  Example: `asprof -d 30 8983`
 
 * `-e event` - the profiling event: `cpu`, `alloc`, `lock`, `cache-misses` etc.
   Use `list` to see the complete list of available events.
@@ -68,7 +68,7 @@ The following is a complete list of the command-line options accepted by
   if N is followed by `ms` (for milliseconds), `us` (for microseconds),
   or `s` (for seconds). Only CPU active time is counted. No samples
   are collected while CPU is idle. The default is 10000000 (10ms).  
-  Example: `./profiler.sh -i 500us 8983`
+  Example: `asprof -i 500us 8983`
 
 * `--alloc N` - allocation profiling interval in bytes or in other units,
   if N is followed by `k` (kilobytes), `m` (megabytes), or `g` (gigabytes).
@@ -79,11 +79,11 @@ The following is a complete list of the command-line options accepted by
 
 * `-j N` - sets the Java stack profiling depth. This option will be ignored if N is greater
   than default 2048.  
-  Example: `./profiler.sh -j 30 8983`
+  Example: `asprof -j 30 8983`
 
 * `-t` - profile threads separately. Each stack trace will end with a frame
   that denotes a single thread.  
-  Example: `./profiler.sh -t 8983`
+  Example: `asprof -t 8983`
 
 * `-s` - print simple class names instead of FQN.
 
@@ -114,15 +114,15 @@ The following is a complete list of the command-line options accepted by
   while `-X` is the pattern that *must not* occur in any of stack traces in the output.
   `-I` and `-X` options can be specified multiple times. A pattern may begin or end with
   a star `*` that denotes any (possibly empty) sequence of characters.  
-  Example: `./profiler.sh -I 'Primes.*' -I 'java/*' -X '*Unsafe.park*' 8983`
+  Example: `asprof -I 'Primes.*' -I 'java/*' -X '*Unsafe.park*' 8983`
 
 * `--title TITLE`, `--minwidth PERCENT`, `--reverse` - FlameGraph parameters.  
-  Example: `./profiler.sh -f profile.html --title "Sample CPU profile" --minwidth 0.5 8983`
+  Example: `asprof -f profile.html --title "Sample CPU profile" --minwidth 0.5 8983`
 
 * `-f FILENAME` - the file name to dump the profile information to.  
   `%p` in the file name is expanded to the PID of the target JVM;  
   `%t` - to the timestamp at the time of command invocation.  
-  Example: `./profiler.sh -o collapsed -f /tmp/traces-%t.txt 8983`
+  Example: `asprof -o collapsed -f /tmp/traces-%t.txt 8983`
 
 * `--all-user` - include only user-mode events. This option is helpful when kernel profiling
   is restricted by `perf_event_paranoid` settings.  

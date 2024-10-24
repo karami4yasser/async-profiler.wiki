@@ -6,7 +6,7 @@ Also, Flame Graph output format will be chosen automatically if the target filen
 $ jps
 9234 Jps
 8983 Computey
-$ ./profiler.sh -d 30 -f /tmp/flamegraph.html 8983
+$ asprof -d 30 -f /tmp/flamegraph.html 8983
 ```
 
 [![Example](https://github.com/jvm-profiling-tools/async-profiler/blob/master/demo/flamegraph.png)](https://htmlpreview.github.io/?https://github.com/jvm-profiling-tools/async-profiler/blob/master/demo/flamegraph.html)

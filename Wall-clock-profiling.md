@@ -4,4 +4,4 @@ For instance, this can be helpful when profiling application start-up time.
 
 Wall-clock profiler is most useful in per-thread mode: `-t`.
 
-Example: `./profiler.sh -e wall -t -i 5ms -f result.html 8983`
+Example: `asprof -e wall -t -i 5ms -f result.html 8983`
